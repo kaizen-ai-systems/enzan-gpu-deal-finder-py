@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enzan-gpu-deal-finder-py"
+version = "0.1.0"
+description = "Find live cloud GPU prices (H100, A100) and interconnects from your terminal with the Kaizen Python SDK."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+keywords = ["gpu", "gpu-pricing", "h100", "a100", "cloud-gpu", "kaizen", "enzan", "cli"]
+dependencies = ["kaizen-ai-sdk>=0.25.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+# This is a script, not a library: `pip install -e ".[dev]"` installs only the dependencies.
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
